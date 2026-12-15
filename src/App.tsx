@@ -1,29 +1,18 @@
+import { About, Contact, Hero, Projects, StatusBar, Systems, Work, useReveal } from './components/Sections';
 
-import Header from './components/Header';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-
-function App() {
+export default function App() {
+  useReveal();
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
-      <div className="fixed inset-0 bg-gradient-to-br from-purple-900/20 via-black to-indigo-900/20 pointer-events-none" />
-      <div className="relative z-10">
-        <Header />
+    <>
+      <StatusBar />
+      <main>
         <Hero />
-        <About />
-        <Skills />
+        <Work />
+        <Systems />
         <Projects />
-        <Experience />
+        <About />
         <Contact />
-        <Footer />
-      </div>
-    </div>
+      </main>
+    </>
   );
 }
-
-export default App;
