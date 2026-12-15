@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import { MapPin } from 'lucide-react';
 import { marquee, profile } from '../data';
 import Terminal from './Terminal';
@@ -7,6 +8,10 @@ import { ease, rise, stagger } from './ui';
 const NAME = ['Mohamed Taher', 'Ben Slama'];
 
 export default function Hero() {
+  const desk = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: desk, offset: ['start end', 'end start'] });
+  const photoY = useTransform(scrollYProgress, [0.4, 1], [0, 70]);
+  const termY = useTransform(scrollYProgress, [0.4, 1], [0, -40]);
   return (
     <section id="top" className="hero">
       <div className="wrap">
@@ -42,7 +47,8 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        <div className="desk">
+        <div className="desk" ref={desk}>
+          <motion.div style={{ y: photoY }}>
           <motion.figure
             className="portrait"
             initial={{ clipPath: 'inset(12% 12% 12% 12% round 24px)', opacity: 0 }}
@@ -60,8 +66,10 @@ export default function Hero() {
             />
             <figcaption><MapPin size={13} /> Tunis · remote for US teams</figcaption>
           </motion.figure>
+          </motion.div>
           <motion.div
             className="desk-term"
+            style={{ y: termY }}
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease, delay: 0.55 }}

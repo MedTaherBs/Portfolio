@@ -12,7 +12,7 @@ const SCENES: Scene[] = [
   },
   {
     cmd: 'ls ~/work',
-    out: products.map((p) => ({ t: `${p.domain.padEnd(17)}${p.role.toLowerCase()}` })),
+    out: products.map((p) => ({ t: `${p.domain.padEnd(20)}${p.role.toLowerCase()}` })),
   },
   {
     cmd: 'git log --oneline -4',
@@ -35,7 +35,7 @@ const SCENES: Scene[] = [
   {
     cmd: 'cat now.txt',
     out: [
-      { t: 'Shipping VOCE and the Ayr Wellness site.' },
+      { t: 'Shipping VOCE and the AYR Dispensaries rebrand.' },
       { t: 'Open to full stack and AI engineering roles.', c: 'acc' },
     ],
   },
