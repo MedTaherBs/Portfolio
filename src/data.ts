@@ -1,224 +1,178 @@
 export const profile = {
   name: 'Mohamed Taher Ben Slama',
-  short: 'taher',
-  role: 'Full stack software engineer',
-  focus: 'AI agents · distributed systems · web performance',
-  location: 'Tunis, Tunisia · remote for US teams',
   email: 'medtaherbenslama007@gmail.com',
   github: 'https://github.com/MedTaherBs',
   linkedin: 'https://www.linkedin.com/in/med-taher-ben-slama-b42b1828b/',
   cv: '/Mohamed-Taher-Ben-Slama-CV.pdf',
 };
 
-export type Diff = { label: string; before?: string; after: string };
+export type Result = { label: string; before?: string; after: string };
 
 export type Product = {
   id: string;
   name: string;
+  url: string;
+  domain: string;
+  shot: string;
   kind: string;
+  role: string;
   dates: string;
-  commits: number;
   stack: string[];
-  points: { title: string; body: string }[];
-  diffs: Diff[];
-};
-
-export const employer = {
-  title: 'Software Engineer & Architect',
-  company: 'TSAgentics & experience.com',
-  where: 'USA · remote',
-  dates: '02/2026 – present',
+  built: string[];
+  results: Result[];
 };
 
 export const products: Product[] = [
   {
     id: 'sdrcloud',
     name: 'SDRCloud',
-    kind: 'Multi-tenant autonomous AI SDR platform, in production and generating revenue',
-    dates: 'since 02/2026',
-    commits: 720,
+    url: 'https://sdrcloud.ai',
+    domain: 'sdrcloud.ai',
+    shot: '/shots/sdrcloud.webp',
+    kind: 'Autonomous AI sales agents that find, email and follow up with leads. Multi-tenant, in production and generating revenue.',
+    role: 'Founding engineer',
+    dates: 'Feb 2026 – now',
     stack: ['TypeScript', 'Next.js', 'Convex', 'Vertex AI', 'Stripe', 'Nylas'],
-    points: [
-      {
-        title: 'Founding engineer',
-        body: 'Built the core domains from the first commit (agents, campaigns, sending, templates, RBAC, organizations). Now owns major subsystems from ADR to UI.',
-      },
-      {
-        title: 'Multi-agent campaign engine',
-        body: 'A dispatcher gives each campaign its own time budget and failure domain. Leads are claimed under a lease, a circuit breaker pauses sending during provider outages, and idempotent sends mean no prospect is emailed twice.',
-      },
-      {
-        title: 'Credit economy & billing',
-        body: 'Per-SKU pricing, org credit pools, escrow holds for async AI jobs with a stale-hold reaper, an append-only ledger, and Stripe refunds and disputes.',
-      },
-      {
-        title: 'Lead state machine redesign',
-        body: 'Audited 92 write sites and pinned behavior with characterization tests, then gave lead state a single owner. A late event can no longer move the funnel backwards.',
-      },
-      {
-        title: 'Notifications, AI content, human review',
-        body: 'Persisted notifications behind a registry and a lint-enforced single writer. Microsite builder with one template grammar shared by web, backend and the video renderer, feeding the LLM decider agent.',
-      },
+    built: [
+      'The campaign engine that runs many AI agents at once. Each campaign gets its own time budget, leads are claimed under a lease, a circuit breaker pauses sending when the email provider fails, and no lead is ever emailed twice.',
+      'The credit and billing system: per-SKU pricing, organization credit pools, credits held while an AI job runs and settled when it ends, an append-only ledger, and Stripe refunds and disputes.',
+      'A redesign of how a lead moves through the sales funnel. I audited every place that wrote lead state, pinned the behavior with tests, and gave it one owner so a won deal can no longer slip backwards.',
+      'Notifications, the microsite builder used in outreach, and human review of AI-written drafts.',
     ],
-    diffs: [
-      { label: 'commits', after: '720+' },
-      { label: 'ADRs authored', after: '4' },
-      { label: 'test files added', after: '100+' },
-      { label: 'lead write sites audited', after: '92' },
+    results: [
+      { label: 'Commits since the first one', after: '720+' },
+      { label: 'Architecture decision records written', after: '4' },
+      { label: 'Test files added', after: '100+' },
     ],
   },
   {
     id: 'voce',
     name: 'VOCE',
-    kind: 'AI-assisted publishing platform for writers, brands and agencies',
-    dates: 'since 09/2026',
-    commits: 367,
+    url: 'https://voce.com',
+    domain: 'voce.com',
+    shot: '/shots/voce.webp',
+    kind: 'A publishing platform where experts write with AI help, and brands and agencies manage their writers and syndicate articles.',
+    role: 'Software engineer',
+    dates: 'Sep 2026 – now',
     stack: ['Next.js 16', 'Convex', 'Stripe', 'Playwright', 'GTM'],
-    points: [
-      {
-        title: 'Web performance',
-        body: 'Fixed a partial-prerendering bailout that served 44 routes as empty shells, removed 63 KB gzip of eager JS per page, and added CI budgets so it stays fixed.',
-      },
-      {
-        title: 'Technical SEO',
-        body: 'Host-level indexing control, server-rendered location and Q&A pages, sharded sitemaps and post-deploy SEO checks in CI.',
-      },
-      {
-        title: 'Authorization & billing',
-        body: 'Turned a role audit into a decision table tested over every brand and agency function, closing about 10 access gaps. Frozen Stripe upgrade quotes and a money journal with daily reconciliation.',
-      },
+    built: [
+      'Found why 44 pages were being served empty to the browser and fixed it, then cut 63 KB of JavaScript from every page and added CI checks so it stays fast.',
+      'Technical SEO: only the real domain is indexed, location and Q&A pages render on the server, and sitemaps are split and dated correctly.',
+      'Permissions for brands and agencies, checked by one test against every function, plus safer Stripe upgrades and a journal for every money movement.',
     ],
-    diffs: [
-      { label: 'first contentful paint', before: '4.1 s', after: '1.7 s' },
-      { label: '/pricing LCP', before: '4.5 s', after: '2.1 s' },
-      { label: 'empty-shell routes', before: '44', after: '0' },
-      { label: 'Google clicks / day', after: '2.9x' },
+    results: [
+      { label: 'First contentful paint', before: '4.1 s', after: '1.7 s' },
+      { label: 'Largest paint on /pricing', before: '4.5 s', after: '2.1 s' },
+      { label: 'Pages served empty', before: '44', after: '0' },
+      { label: 'Google clicks per day', after: '2.9×' },
     ],
   },
   {
     id: 'ayr',
     name: 'Ayr Wellness',
-    kind: 'SEO strategy and full website rebrand for a multi-state US retailer',
-    dates: 'since 07/2026',
-    commits: 296,
+    url: 'https://ayrwellness.com',
+    domain: 'ayrwellness.com',
+    shot: '/shots/ayr.webp',
+    kind: 'The rebranded website of a multi-state US cannabis retailer, with about 100 stores across 7 states.',
+    role: 'Lead engineer, SEO and rebrand',
+    dates: 'Jul 2026 – now',
     stack: ['Next.js 16', 'Contentful', 'Cloudflare Workers', 'Azure'],
-    points: [
-      {
-        title: 'Lead engineer on the rebrand',
-        body: '100 stores across 7 states: a multi-state market policy module and store view-models locked by tests across every store.',
-      },
-      {
-        title: 'SEO at the edge',
-        body: 'A Cloudflare Worker injects JSON-LD into third-party e-commerce pages, lets crawlers through the age gate, and serves redirect rules for moved and closed stores.',
-      },
-      {
-        title: 'Core Web Vitals pipeline',
-        body: 'A daily job joins Cloudflare RUM, Search Console and CrUX and files a Linear ticket for every regression.',
-      },
+    built: [
+      'The multi-state structure of the new site: one place that knows each state’s rules, and store pages checked by tests for every store.',
+      'SEO at the edge: a Cloudflare Worker adds search data to the third-party shop pages, lets search engines past the age check, and redirects closed or moved stores.',
+      'A daily job that reads real-user speed data and opens a ticket for every regression.',
     ],
-    diffs: [
-      { label: 'Google search clicks (28 days)', before: '283,675', after: '324,136' },
-      { label: 'store-locator traffic', after: '+72%' },
-      { label: 'stores in 7 states', after: '100' },
+    results: [
+      { label: 'Google search clicks, 28 days', before: '283,675', after: '324,136' },
+      { label: 'Store-locator traffic', after: '+72%' },
     ],
   },
 ];
 
-export type System = { name: string; where: string; body: string; states: string[]; trip?: number };
-
-export const systems: System[] = [
-  {
-    name: 'Circuit breaker',
-    where: 'SDRCloud sending',
-    body: 'Stops sending when the email provider fails, probes with one request, then resumes.',
-    states: ['closed', 'open', 'half-open', 'closed'],
-    trip: 1,
-  },
-  {
-    name: 'Escrow ledger',
-    where: 'SDRCloud credits',
-    body: 'Credits are held while an AI job runs, then settled or released. Every movement is an append-only row.',
-    states: ['hold', 'running', 'settle', 'ledger'],
-  },
-  {
-    name: 'Forward-only state machine',
-    where: 'SDRCloud leads',
-    body: 'One owner for every write. A late event can never move a won deal back down the funnel.',
-    states: ['new', 'engaged', 'meeting', 'won'],
-  },
-  {
-    name: 'Two-phase migrations',
-    where: 'VOCE schema',
-    body: 'Every field removal is recorded in a ledger, and CI fails when the second phase is skipped or overdue.',
-    states: ['add', 'backfill', 'switch', 'remove'],
-  },
+export const practices = [
+  { name: 'Circuit breakers and bulkheads', body: 'One failing provider or campaign should never stop the others.' },
+  { name: 'Ledgers, not balances', body: 'Money and credits move as append-only rows that can be audited and reconciled.' },
+  { name: 'One owner per piece of state', body: 'State machines with a single writer, enforced by lint rules and tests.' },
+  { name: 'Decisions written down', body: 'An ADR before a big change, characterization tests before a refactor, CI gates after it.' },
 ];
 
-export const projects = [
+export type Project = { name: string; blurb: string; stack: string[]; year: string; href?: string; image?: string; cover?: string };
+
+export const projects: Project[] = [
   {
     name: 'HelpHub',
-    blurb: 'RAG support chatbot. FAISS vector search over FAQ data from any enterprise API, with the sources behind each answer shown in the chat.',
+    blurb: 'A support chatbot that answers from a company’s own FAQ data, with the sources shown for every answer.',
     stack: ['Python', 'Flask', 'React', 'Gemini', 'FAISS'],
     year: '2025',
     href: 'https://github.com/MedTaherBs/HelpHub',
     image: '/helphub_thumbnail.png',
   },
   {
-    name: 'IoT RAG',
-    blurb: 'Gemini with retrieval that turns questions into real-world actions: switching lights or changing room temperature.',
-    stack: ['TypeScript', 'Gemini', 'RAG', 'IoT'],
-    year: '2026',
-    href: 'https://github.com/MedTaherBs/IOT-RAG-LLMS',
-  },
-  {
-    name: 'Triple Agents',
-    blurb: 'Learning agentic design patterns by building them, and trying out new system designs for multi-agent flows.',
-    stack: ['TypeScript', 'LLM agents'],
-    year: '2026',
-    href: 'https://github.com/MedTaherBs/triple-agents-flow',
-  },
-  {
     name: 'Task recommendation',
-    blurb: 'Digixi internship. NLP pipeline that splits projects into tasks, scores complexity with ML models and suggests who should take each one.',
+    blurb: 'Digixi internship. Splits a project into tasks, scores how hard each one is, and suggests who should take it.',
     stack: ['Python', 'NLP', 'scikit-learn'],
     year: '2025',
     image: '/DIGIXI_thumbnail.png',
   },
   {
     name: 'Network traffic analytics',
-    blurb: 'Tunisie Telecom internship. A dashboard for service quality with live charts and filtering over large datasets.',
-    stack: ['Node.js', 'React'],
+    blurb: 'Tunisie Telecom internship. A dashboard for network service quality over large datasets.',
+    stack: ['Node.js', 'React', 'Chart.js'],
     year: '2024',
     href: 'https://github.com/MedTaherBs/traffic-insights',
     image: '/DataTraffic_thumbnail.png',
   },
+  {
+    name: 'IoT RAG',
+    blurb: 'Ask in plain language and it acts on the room: lights on, temperature down.',
+    stack: ['TypeScript', 'Gemini', 'RAG'],
+    year: '2026',
+    href: 'https://github.com/MedTaherBs/IOT-RAG-LLMS',
+    cover: '> turn the lights off in the office\n✓ office.lights = off\n> make it 21°\n✓ office.temp = 21',
+  },
+  {
+    name: 'Triple Agents',
+    blurb: 'Learning agentic design patterns by building them, and testing system designs for multi-agent flows.',
+    stack: ['TypeScript', 'LLM agents'],
+    year: '2026',
+    href: 'https://github.com/MedTaherBs/triple-agents-flow',
+    cover: 'planner  → task #12\nworker   → draft ready\nreviewer → 2 changes\nworker   → done ✓',
+  },
+  {
+    name: 'Foody',
+    blurb: 'A restaurant management app for menus, orders and customers.',
+    stack: ['Spring Boot', 'Angular', 'MySQL'],
+    year: '2025',
+    href: 'https://github.com/MedTaherBs/FoodyApp',
+    image: '/foody_thumbnail.png',
+  },
+  {
+    name: 'SmartCare',
+    blurb: 'A healthcare web app with appointment booking, patient records and AI health advice.',
+    stack: ['PHP', 'JavaScript', 'MySQL'],
+    year: '2024',
+    image: '/smartCare_thumbnail.png',
+  },
 ];
 
-export const skills: Record<string, string[]> = {
-  languages: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Java', 'C#', 'Kotlin', 'PHP'],
-  web: ['React', 'Next.js (App Router, PPR, RSC)', 'Node.js', 'Convex', 'Tailwind', 'GraphQL', 'FastAPI', 'Spring Boot'],
-  ai: ['AI agents', 'Multi-agent systems', 'Vertex AI (Gemini)', 'AI SDK', 'RAG', 'Embeddings', 'Human-in-the-loop'],
-  architecture: ['Event-driven', 'State machines', 'Circuit breaker', 'Bulkhead', 'Idempotency', 'Ledgers', 'RBAC', 'ADRs'],
-  cloud: ['GCP', 'Azure', 'Cloudflare Workers', 'Docker', 'GitHub Actions', 'Vitest', 'Playwright'],
-  tooling: ['Claude Code (hooks, sub-agents, skills)', 'Cursor', 'MCP', 'Linear', 'PostHog'],
-};
-
-export const awards = [
-  'TCPC finalist: 15th (2025), 19th (2026)',
-  '2nd place, Solve IT 2.0, IEEE CS (2025)',
-  '2nd place, Code Break Contest (2024)',
-  'SCRUM Fundamentals Certified',
+export const skills: [string, string][] = [
+  ['Languages', 'TypeScript, JavaScript, Python, SQL, Java, C#, Kotlin, PHP'],
+  ['Web', 'React, Next.js, Node.js, Convex, Tailwind, GraphQL, FastAPI, Spring Boot'],
+  ['AI', 'AI agents, multi-agent systems, Vertex AI (Gemini), RAG, embeddings, human-in-the-loop'],
+  ['Systems', 'Event-driven design, state machines, idempotency, ledgers, RBAC, multi-tenancy'],
+  ['Cloud', 'GCP, Azure, Cloudflare Workers, Docker, GitHub Actions'],
+  ['Quality', 'Vitest, Playwright, Core Web Vitals, technical SEO'],
+  ['Tools', 'Claude Code (hooks, sub-agents, skills), Cursor, MCP, Linear, PostHog'],
 ];
 
 export const education = [
-  { what: 'Engineering degree, software engineering', where: 'ISIMS, Sfax', when: '2023 – 2026' },
-  { what: 'Preparatory cycle, maths · physics · CS', where: 'Sfax', when: '2021 – 2023' },
+  { what: 'Engineering degree in software engineering', where: 'ISIMS, Sfax', when: '2023 – 2026' },
+  { what: 'Preparatory cycle in maths, physics and CS', where: 'Sfax', when: '2021 – 2023' },
 ];
 
-export const workspaces = [
-  { key: '1', id: 'home', label: 'home' },
-  { key: '2', id: 'work', label: 'work' },
-  { key: '3', id: 'systems', label: 'systems' },
-  { key: '4', id: 'projects', label: 'projects' },
-  { key: '5', id: 'contact', label: 'contact' },
+export const awards = [
+  { what: 'TCPC finalist, 15th', when: '2025' },
+  { what: 'TCPC finalist, 19th', when: '2026' },
+  { what: '2nd place, Solve IT 2.0 (IEEE CS)', when: '2025' },
+  { what: '2nd place, Code Break Contest', when: '2024' },
 ];

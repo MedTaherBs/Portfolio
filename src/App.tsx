@@ -1,14 +1,12 @@
-import { About, Contact, Hero, Projects, StatusBar, Systems, Work, useReveal } from './components/Sections';
+import { About, Contact, Header, Hero, Projects, Work } from './components/Sections';
 
 export default function App() {
-  useReveal();
   return (
     <>
-      <StatusBar />
+      <Header />
       <main>
         <Hero />
         <Work />
-        <Systems />
         <Projects />
         <About />
         <Contact />
